@@ -61,13 +61,12 @@ fn view(app: &'_ App) -> Element<'_, Message> {
             if let Some(ref title) = entry.title {
                 content = content.push(text(title));
                 content = content.push(button("Download").on_press(Message::StartDownload(entry.id.clone())));
-                content = content.push(image(format!("./{}.jpg",entry.id)))
+                content = content.push(image(format!("/tmp/{}.jpg",entry.id)))
             }
         }
     }
     scrollable(content).into()
 }
 fn main() -> iced::Result {
-    println!("Hello, world!");
     iced::application(App::default, update, view).run()
 }

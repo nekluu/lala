@@ -24,10 +24,9 @@ pub async fn download_video(url: String) -> String {
         Err(e) => e.to_string(),
     }
 }
-//for now we dont need this
 async fn download_thumbnail(url: &String, id: &str) -> Result<(), Box<dyn std::error::Error>> {
     let bytes = reqwest::get(url).await?.bytes().await?;
-    let path = format!("{id}.jpg");
+    let path = format!("/tmp/{id}.jpg");
     let mut file = File::create_new(path).await?;
     file.write_all(&bytes).await?;
     Ok(())
