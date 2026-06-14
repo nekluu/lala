@@ -12,7 +12,7 @@ enum Message {
     FetchPlaylist,
     PlaylistStatus(Result<Playlist, String>),
     StartDownload(String),
-    DownloadStatus(String)
+    DownloadStatus(String),
 }
 #[derive(Default)]
 struct App {
@@ -42,7 +42,7 @@ fn update(app: &mut App, message: Message) -> Task<Message> {
         }
         Message::StartDownload(id) => {
             let url = format!("https://www.youtube.com/watch?v={id}");
-            Task::perform(download_video(url),Message::DownloadStatus)
+            Task::perform(download_video(url), Message::DownloadStatus)
         }
         Message::DownloadStatus(status) => {
             app.status = status;
@@ -60,8 +60,9 @@ fn view(app: &'_ App) -> Element<'_, Message> {
         for entry in entries {
             if let Some(ref title) = entry.title {
                 content = content.push(text(title));
-                content = content.push(button("Download").on_press(Message::StartDownload(entry.id.clone())));
-                content = content.push(image(format!("/tmp/{}.jpg",entry.id)))
+                content = content
+                    .push(button("Download").on_press(Message::StartDownload(entry.id.clone())));
+                content = content.push(image(format!("/tmp/{}.jpg", entry.id)))
             }
         }
     }
